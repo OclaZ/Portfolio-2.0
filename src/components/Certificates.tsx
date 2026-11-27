@@ -2,8 +2,8 @@ import { CertificateCard } from "./Certificate-Card";
 
 interface Certificate {
   name: string;
-  issuingOrganization: string;
-  issueDate: string;
+  issuingOrganization?: string;
+  issueDate?: string;
   expirationDate?: string;
   credentialId?: string;
   credentialUrl?: string;

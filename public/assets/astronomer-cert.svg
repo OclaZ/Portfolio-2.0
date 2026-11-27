@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300" fill="none">
+  <defs>
+    <linearGradient id="astro-bg" x1="0" y1="0" x2="500" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1839"/>
+      <stop offset="100%" stop-color="#110D24"/>
+    </linearGradient>
+    <radialGradient id="astro-glow" cx="0.8" cy="0.2" r="0.6">
+      <stop offset="0%" stop-color="#2FA5FF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#2FA5FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="500" height="300" fill="url(#astro-bg)"/>
+  <rect width="500" height="300" fill="url(#astro-glow)"/>
+  <circle cx="405" cy="95" r="56" stroke="#2FA5FF" stroke-opacity="0.25" stroke-width="1.5"/>
+  <circle cx="405" cy="95" r="34" stroke="#7C5CFF" stroke-opacity="0.4" stroke-width="1.5"/>
+  <circle cx="405" cy="95" r="14" fill="#2FA5FF" fill-opacity="0.9"/>
+  <circle cx="445" cy="58" r="5" fill="#EEEAFE"/>
+  <text x="36" y="64" fill="#2FA5FF" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="2">ASTRONOMER</text>
+  <text x="36" y="138" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="700">AI Orchestration</text>
+  <text x="36" y="170" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="700">Fundamentals</text>
+  <rect x="36" y="208" width="132" height="28" rx="6" fill="#2FA5FF" fill-opacity="0.16" stroke="#2FA5FF" stroke-opacity="0.45"/>
+  <text x="50" y="227" fill="#EEEAFE" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600">CERTIFICATION</text>
+</svg>

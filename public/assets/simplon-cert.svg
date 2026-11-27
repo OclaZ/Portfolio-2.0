@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300" fill="none">
+  <defs>
+    <linearGradient id="simplon-bg" x1="0" y1="0" x2="500" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F2537"/>
+      <stop offset="100%" stop-color="#091826"/>
+    </linearGradient>
+  </defs>
+  <rect width="500" height="300" fill="url(#simplon-bg)"/>
+  <circle cx="410" cy="92" r="46" stroke="#CE0033" stroke-width="10"/>
+  <rect x="403" y="71" width="14" height="14" fill="#CE0033"/>
+  <rect x="403" y="99" width="14" height="14" fill="#CE0033"/>
+  <text x="36" y="64" fill="#F43F5E" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="2">SIMPLON MAGHREB</text>
+  <text x="36" y="138" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="700">Développeur IA</text>
+  <text x="36" y="172" fill="#CBD5E1" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="500">Artificial Intelligence Development</text>
+  <rect x="36" y="208" width="132" height="28" rx="6" fill="#CE0033" fill-opacity="0.2" stroke="#F43F5E" stroke-opacity="0.5"/>
+  <text x="50" y="227" fill="#FFE4E6" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600">CERTIFICATION</text>
+</svg>

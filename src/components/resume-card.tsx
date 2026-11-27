@@ -35,15 +35,18 @@ export const ResumeCard = ({
     if (description) {
       e.preventDefault();
       setIsExpanded(!isExpanded);
+    } else if (!href) {
+      e.preventDefault();
     }
   };
 
   return (
     <Link
       href={href || "#"}
-      className="block cursor-pointer"
+      className={cn("block", href || description ? "cursor-pointer" : "cursor-default")}
       onClick={handleClick}
-      target="_blank"
+      target={href && !description ? "_blank" : undefined}
+      rel={href && !description ? "noopener noreferrer" : undefined}
     >
       <Card className="flex">
         <div className="flex-none">

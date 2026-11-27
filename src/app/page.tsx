@@ -1,4 +1,5 @@
 import { Certificates } from "@/components/Certificates";
+import { HackathonCard } from "@/components/hackathon-card";
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { ProjectCard } from "@/components/project-card";
@@ -13,12 +14,18 @@ import Link from "next/link";
 import Markdown from "react-markdown";
 
 const BLUR_FADE_DELAY = 0.04;
-function Badge(props: any) {
+function Badge(props: React.ComponentPropsWithoutRef<"a">) {
+  const classes =
+    "inline-flex items-center rounded border border-neutral-200 bg-neutral-50 p-1 text-sm leading-4 text-neutral-900 no-underline dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100";
+  if (!props.href) {
+    return <span className={classes}>{props.children}</span>;
+  }
   return (
     <a
       {...props}
       target="_blank"
-      className="inline-flex items-center rounded border border-neutral-200 bg-neutral-50 p-1 text-sm leading-4 text-neutral-900 no-underline dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100"
+      rel="noopener noreferrer"
+      className={classes}
     />
   );
 }
@@ -85,11 +92,10 @@ export default async function Page() {
           </BlurFade>
           {DATA.work.map((work, id) => (
             <BlurFade
-              key={work.company}
+              key={`${work.company}-${work.title}-${work.start}`}
               delay={BLUR_FADE_DELAY * 6 + id * 0.05}
             >
               <ResumeCard
-                key={work.company}
                 logoUrl={work.logoUrl}
                 altText={work.company}
                 title={work.company}
@@ -110,11 +116,10 @@ export default async function Page() {
           </BlurFade>
           {DATA.education.map((education, id) => (
             <BlurFade
-              key={education.school}
+              key={`${education.school}-${education.degree}-${education.start}`}
               delay={BLUR_FADE_DELAY * 8 + id * 0.05}
             >
               <ResumeCard
-                key={education.school}
                 href={education.href}
                 logoUrl={education.logoUrl}
                 altText={education.school}
@@ -138,7 +143,10 @@ export default async function Page() {
                 delay={BLUR_FADE_DELAY * 10 + skills.id * 0.05}
               >
                 <div className="flex items-center">
-                  <Badge href={skills.site} className="flex items-center">
+                  <Badge
+                    href={"site" in skills ? skills.site : undefined}
+                    className="flex items-center"
+                  >
                     <Image
                       alt={skills.title}
                       src={skills.href}
@@ -149,6 +157,28 @@ export default async function Page() {
                     {skills.title}
                   </Badge>
                 </div>
+              </BlurFade>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section id="languages">
+        <div className="flex min-h-0 flex-col gap-y-3">
+          <BlurFade delay={BLUR_FADE_DELAY * 10}>
+            <h2 className="text-xl font-bold">Languages</h2>
+          </BlurFade>
+          <div className="flex flex-wrap gap-1">
+            {DATA.languages.map((language, id) => (
+              <BlurFade
+                key={language.name}
+                delay={BLUR_FADE_DELAY * 11 + id * 0.05}
+              >
+                <span className="inline-flex items-center gap-1.5 rounded border border-neutral-200 bg-neutral-50 px-2 py-1 text-sm leading-4 text-neutral-900 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100">
+                  <span>{language.name}</span>
+                  <span className="text-xs text-muted-foreground">
+                    · {language.level}
+                  </span>
+                </span>
               </BlurFade>
             ))}
           </div>
@@ -227,6 +257,45 @@ export default async function Page() {
               </BlurFade>
             </div>
           </div>
+        </div>
+      </section>
+      <section id="hackathons">
+        <div className="space-y-12 w-full py-12">
+          <BlurFade delay={BLUR_FADE_DELAY * 13}>
+            <div className="flex flex-col items-center justify-center space-y-4 text-center">
+              <div className="space-y-2">
+                <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
+                  Hackathons
+                </div>
+                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
+                  I like building &amp; competing
+                </h2>
+                <p className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                  Hackathons and competitive milestones that tested my technical
+                  skill and endurance.
+                </p>
+              </div>
+            </div>
+          </BlurFade>
+          <BlurFade delay={BLUR_FADE_DELAY * 14}>
+            <ul className="mb-4 ml-4 divide-y divide-dashed border-l">
+              {DATA.hackathons.map((hackathon, id) => (
+                <BlurFade
+                  key={hackathon.title + hackathon.dates}
+                  delay={BLUR_FADE_DELAY * 15 + id * 0.05}
+                >
+                  <HackathonCard
+                    title={hackathon.title}
+                    description={hackathon.description}
+                    location={hackathon.location}
+                    dates={hackathon.dates}
+                    image={hackathon.image}
+                    links={hackathon.links}
+                  />
+                </BlurFade>
+              ))}
+            </ul>
+          </BlurFade>
         </div>
       </section>
       <section id="contact">

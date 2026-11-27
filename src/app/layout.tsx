@@ -34,9 +34,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: `${DATA.url}/avatar1.png`,
-        width: 1200,
-        height: 630,
+        url: `${DATA.url}/assets/profile.webp`,
+        width: 800,
+        height: 800,
         alt: `${DATA.name} avatar`,
       },
     ],

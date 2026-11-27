@@ -8,10 +8,10 @@ export const DATA = {
   location: "Agadir, Morocco",
   locationLink: "https://www.google.com/maps/place/sanfrancisco",
   description:
-    "Fullstack AI Developer passionate about designing modern web solutions that integrate artificial intelligence to offer seamless user experiences.",
+    "Fullstack AI Developer passionate about designing modern web solutions that integrate artificial intelligence to offer seamless user experiences. AI Engineer | Backend Developer | Python & Cloud Computing | Bridging AI Research with Scalable Software.",
   summary:
     "I am a Fullstack and AI Developer. I am capable of transforming technical complexity into intuitive solutions. I design modern web solutions integrating artificial intelligence to provide seamless user experiences. I am seeking an opportunity within an ambitious team to contribute to highly impactful and innovative projects.",
-  avatarUrl: "/avatar1.png",
+  avatarUrl: "/assets/profile.webp",
   Skills: [
    { id: 1, title: "HTML", href: "/html.svg", site: "https://developer.mozilla.org/en-US/docs/Web/HTML" },
   { id: 2, title: "CSS", href: "/css.svg", site: "https://developer.mozilla.org/en-US/docs/Web/CSS" },
@@ -64,7 +64,21 @@ export const DATA = {
   { id: 34, title: "Linux", href: "/linux.svg", site: "https://www.linux.org/" },
   { id: 35, title: "Azure", href: "/azure.svg", site: "https://azure.microsoft.com/" },
   { id: 36, title: "Windev", href: "/windev.svg", site: "https://www.pcsoft-windev.com" },
-  { id: 37, title: "Oracle", href: "/oracle.svg", site: "https://www.oracle.com/" }
+  { id: 37, title: "Oracle", href: "/oracle.svg", site: "https://www.oracle.com/" },
+  { id: 39, title: "Jira", href: "/jira.svg", site: "https://www.atlassian.com/software/jira" },
+  { id: 40, title: "Microsoft Project", href: "/msproject.svg", site: "https://www.microsoft.com/en-us/microsoft-365/project/project-management-software" },
+  { id: 41, title: "LLVM", href: "/assets/llvm.png", site: "https://llvm.org/" },
+  { id: 42, title: "AI Agents", href: "/assets/ai-agents.svg" },
+  { id: 43, title: "Computer Vision", href: "/assets/computer-vision.svg" },
+  { id: 44, title: "RAG", href: "/assets/rag.svg" },
+  { id: 45, title: "NLP", href: "/assets/nlp.svg" },
+  { id: 46, title: "ETL Pipelines", href: "/assets/etl-pipelines.svg" }
+  ],
+  languages: [
+    { name: "Arabic", level: "Native" },
+    { name: "French", level: "Fluent" },
+    { name: "English", level: "Good" },
+    { name: "German", level: "Intermediate" },
   ],
 
   navbar: [
@@ -116,6 +130,24 @@ export const DATA = {
 
   work: [
     {
+      company: "TS-TOV Company",
+      href: "",
+      badges: ["Internship"],
+      location: "Agadir, Morocco",
+      title: "Développeur IA",
+      logoUrl: "/assets/tstov-logo.png",
+      start: "April 2026",
+      end: "July 2026",
+      description: `
+        Pre-hire internship designing and deploying end-to-end AI architectures:
+        AI Evaluation: Designed rigorous LLM evaluation pipelines (LLM Evals) to secure and ensure reliability of the "Rimal" hotel chatbot.
+        RAG Architecture: Integrated dynamic knowledge bases to optimize response accuracy.
+        WhatsApp Agent: Automated customer relations with autonomous and supervised (Human-in-the-loop) modes.
+        Real-Time CRM: Built a React, TypeScript, and WebSockets interface to validate AI drafts for hospitality.
+        Asynchronous Backend & LLM Orchestration: Developed a FastAPI, Python, and PostgreSQL API optimizing model call flows and webhook processing.
+      `,
+    },
+    {
       company: "Simplon Maghreb", // [cite: 21]
       href: "https://www.simplon.ma/",
       badges: ["Bootcamp"], 
@@ -160,6 +192,17 @@ export const DATA = {
       description:
         "The company was looking for an exclusive and tailor-made web solution to stand out. Result: a high-performing, secure platform perfectly aligned with its identity and requirements.",
     },
+    {
+      company: "Nlrecrut",
+      href: "",
+      badges: [],
+      location: "Agadir, Morocco",
+      title: "Responsable marketing numérique",
+      logoUrl: "/assets/nlrecrut-logo.png",
+      start: "November 2023",
+      end: "February 2024",
+      description: "",
+    },
   ],
   education: [
     {
@@ -199,12 +242,30 @@ export const DATA = {
   ],
   projects: [
     {
+      title: "Rimal",
+      href: "",
+      dates: "April 2026 - July 2026",
+      active: true,
+      description:
+        'Hospitality AI chatbot and WhatsApp customer-relations agent built during my TS-TOV Company internship. Features RAG dynamic knowledge bases, autonomous and supervised (Human-in-the-loop) modes, LLM evaluation pipelines, LLM orchestration, a real-time CRM draft-validation interface (React, TypeScript, WebSockets), and an asynchronous FastAPI, Python, and PostgreSQL backend.',
+      iconLists: [
+        "/react-logo.svg",
+        "/typescript.svg",
+        "/python.svg",
+        "/fastapi-original.svg",
+        "/postgresql.svg",
+      ],
+      links: [],
+      image: "/assets/rimal.png",
+      video: "",
+    },
+    {
       title: "Equivision",
       href: "https://github.com/OclaZ/Equivision",
       dates: "Full Infrastructure Stack",
       active: true,
       description:
-        "EquiVision is a comprehensive full-stack machine learning infrastructure project. It features a Next.js frontend, a FastAPI backend, and a robust ML/data pipeline orchestrated with Apache Airflow and MLflow. The stack utilizes PostgreSQL and Redis, and is fully containerized with Docker, complete with system monitoring via Prometheus and Grafana.",
+        "EquiVision is a comprehensive full-stack machine learning infrastructure project. It features a Next.js frontend, a FastAPI backend, and a robust ML/data pipeline orchestrated with Apache Airflow and MLflow. The stack utilizes PostgreSQL and Redis, and is fully containerized with Docker, complete with system monitoring via Prometheus and Grafana. Features identification of 13 horse breeds (YOLOv8/EfficientNet, 89.5% accuracy) and price estimation via a Stacking model on scraped data.",
       iconLists: [
         "/next-logo.svg",
         "/fastapi-original.svg",
@@ -385,6 +446,27 @@ export const DATA = {
       credentialUrl:
         "https://media.licdn.com/dms/image/v2/D4E2DAQFrqCWDdvu9Bw/profile-treasury-document-cover-images_1280/profile-treasury-document-cover-images_1280/0/1709529045626?e=1734789600&v=beta&t=bIHr3xcX6k7NXi4IIggMVl0CfD8Ekb7avjbZ1FQtbwY",
       logo: "/osd.jpg",
+    },
+    {
+      name: "Astronomer Certified for AI Orchestration Fundamentals",
+      issuingOrganization: "Astronomer",
+      logo: "/assets/astronomer-cert.svg",
+    },
+    {
+      name: "Simplon Maghreb Développeur IA",
+      issuingOrganization: "Simplon Maghreb",
+      logo: "/assets/simplon-cert.svg",
+    },
+  ],
+  hackathons: [
+    {
+      title: "ODC Champions 2025 Qualifications",
+      dates: "2025",
+      location: "",
+      description:
+        "Proud to reflect on our journey at the ODC Champions 2025 Qualifications. While we didn't qualify for the next round this year, landing in the top 100 out of 365 teams is a milestone I'm proud of. It was a test of technical skill and endurance.",
+      image: "/assets/odc-logo.svg",
+      links: [],
     },
   ],
   keywords: [

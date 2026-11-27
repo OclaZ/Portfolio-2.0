@@ -12,8 +12,8 @@ import Link from "next/link";
 
 interface CertificateCardProps {
   name: string;
-  issuingOrganization: string;
-  issueDate: string;
+  issuingOrganization?: string;
+  issueDate?: string;
   expirationDate?: string;
   credentialId?: string;
   credentialUrl?: string;
@@ -29,37 +29,48 @@ export function CertificateCard({
   credentialUrl,
   logo,
 }: CertificateCardProps) {
+  const imageElement = logo ? (
+    <Image
+      src={logo}
+      alt={issuingOrganization ? `${issuingOrganization} logo` : `${name} certificate`}
+      width={500}
+      height={300}
+      className="h-40 w-full overflow-hidden object-cover object-center"
+    />
+  ) : null;
+
   return (
     <Card className="flex flex-col justify-between overflow-hidden border hover:shadow-lg transition-all duration-300 ease-out h-full">
-      <Link
-        href={credentialUrl || "#"}
-        className="block cursor-pointer"
-        target="_blank"
-      >
-        {logo && (
-          <Image
-            src={logo}
-            alt={`${issuingOrganization} logo`}
-            width={500}
-            height={300}
-            className="h-40 w-full overflow-hidden object-cover object-center"
-          />
-        )}
-      </Link>
+      {credentialUrl ? (
+        <Link
+          href={credentialUrl}
+          className="block cursor-pointer"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {imageElement}
+        </Link>
+      ) : (
+        <div className="block">{imageElement}</div>
+      )}
       <CardHeader className="px-2">
         <div className="space-y-1">
           <CardTitle className="mt-1 text-base">{name}</CardTitle>
-          <time className="font-sans text-xs">{issueDate}</time>
-          <p className="font-sans text-xs text-muted-foreground">
-            {issuingOrganization}
-          </p>
+          {issueDate && <time className="font-sans text-xs">{issueDate}</time>}
+          {issuingOrganization && (
+            <p className="font-sans text-xs text-muted-foreground">
+              {issuingOrganization}
+            </p>
+          )}
         </div>
       </CardHeader>
       <CardContent className="mt-2 flex flex-col px-2">
         <div className="mt-2 flex flex-wrap gap-1">
-          <Badge className="px-1 py-0 text-[10px]" variant="secondary">
-            {issuingOrganization}
-          </Badge>
+          {issuingOrganization && (
+            <Badge className="px-1 py-0 text-[10px]" variant="secondary">
+              {issuingOrganization}
+            </Badge>
+          )}
           {expirationDate && (
             <Badge className="px-1 py-0 text-[10px]" variant="secondary">
               Expires: {expirationDate}
